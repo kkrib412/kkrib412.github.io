@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alder &amp; Stone Remodeling | Custom Home Remodeling in Portland, OR</title>
+  <meta name="description" content="Design-build kitchen remodeling, spa primary bathrooms, custom composite decks, and interior renovations. Get an instant 60-second ballpark quote and fixed-price proposal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var clean = params.get("clean");
+      if (clean === "1" || clean === "true") {
+        document.documentElement.classList.add("is-clean-mode");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Collapsible Prospect Personalizer Bar (hidden automatically when ?clean=1) -->
+  <aside id="personalizer-shell" class="personalizer-shell" aria-label="Prospect Personalizer">
+    <div class="container">
+      <div class="personalizer-bar">
+        <div class="personalizer-bar__left">
+          <button
+            type="button"
+            id="personalizer-toggle"
+            class="personalizer-toggle"
+            aria-expanded="false"
+            aria-controls="personalizer-drawer"
+          >
+            <span>Prospect Personalizer</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <span class="personalizer-hint">Live-rebrand via URL params or inputs below &middot; hidden when <code>?clean=1</code></span>
+        </div>
+        <div class="personalizer-bar__actions">
+          <button type="button" id="quick-copy-clean-btn" class="personalizer-btn personalizer-btn--primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Clean Link</span>
+          </button>
+          <button type="button" id="preview-clean-btn" class="personalizer-btn personalizer-btn--ghost">
+            Preview Clean View
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="personalizer-drawer" class="personalizer-drawer" hidden>
+      <div class="container">
+        <div class="personalizer-grid">
+          <div class="personalizer-field">
+            <label for="pz-name">Contractor Name</label>
+            <input type="text" id="pz-name" placeholder="Alder & Stone Remodeling" autocomplete="off">
+          </div>
+          <div class="personalizer-field">
+            <label for="pz-city">City &amp; State</label>
+            <input type="text" id="pz-city" placeholder="Portland, OR" autocomplete="off">
+          </div>
+          <div class="personalizer-field">
+            <label for="pz-phone">Phone Number</label>
+            <input type="text" id="pz-phone" placeholder="(503) 555-0194" autocomplete="off">
+          </div>
+          <div class="personalizer-field">
+            <label for="pz-rating">Google Rating</label>
+            <input type="text" id="pz-rating" placeholder="4.9" autocomplete="off">
+          </div>
+        </div>
+        <div class="personalizer-footer">
+          <div id="pz-url-preview" class="personalizer-url-preview" title="Clean prospect URL"></div>
+          <div class="personalizer-footer__actions">
+            <button type="button" id="pz-copy-clean-btn" class="personalizer-btn personalizer-btn--primary">
+              Copy Clean Prospect URL
+            </button>
+            <button type="button" id="pz-reset-btn" class="personalizer-btn personalizer-btn--ghost">
+              Reset Defaults
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-lockup" aria-label="Home">
+        <span class="brand-monogram" data-brand="initials" aria-hidden="true">AS</span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand="name">Alder &amp; Stone Remodeling</span>
+          <span class="brand-location">Design-Build &middot; <span data-brand="city">Portland, OR</span></span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#quote-calculator">Quote Calculator</a>
+        <a href="#process">Process</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="header-cta">
+        <a href="tel:5035550194" class="header-phone" data-brand-tel="phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span data-brand="phone">(503) 555-0194</span>
+        </a>
+        <a href="#quote-calculator" class="btn btn--primary btn--sm">Instant Quote</a>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div class="mobile-drawer__links">
+        <a href="#portfolio">Recent Portfolio</a>
+        <a href="#quote-calculator">60-Second Quote Calculator</a>
+        <a href="#process">Our Process</a>
+        <a href="#reviews">Client Reviews</a>
+      </div>
+      <div class="mobile-drawer__actions">
+        <a href="#quote-calculator" class="btn btn--primary btn--full">Get 60-Second Quote</a>
+        <a href="tel:5035550194" class="btn btn--secondary btn--full" data-brand-tel="phone">
+          Call <span data-brand="phone">(503) 555-0194</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow">Licensed General Remodeling &middot; <span data-brand="city">Portland, OR</span></span>
+          <h1 class="hero__title">Crafted Spaces Built for How You Live in <span data-brand="city-short">Portland</span>.</h1>
+          <p class="hero__subtitle">
+            <span data-brand="name">Alder &amp; Stone Remodeling</span> transforms kitchens, primary baths, custom decks, and whole interiors with fixed-price proposals, clean daily jobsites, and dedicated project leads.
+          </p>
+          <div class="hero__actions">
+            <a href="#quote-calculator" id="hero-quote-cta" class="btn btn--primary">
+              <span>Get 60-Second Ballpark Quote</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#portfolio" class="btn btn--secondary">View Recent Projects</a>
+          </div>
+
+          <div class="hero__proof">
+            <div>
+              <div class="proof-item__value">
+                <span data-brand="rating">4.9</span>
+                <span class="proof-item__star" aria-hidden="true">&#9733;</span>
+              </div>
+              <div class="proof-item__label">Verified Google Rating across <span data-brand="city-short">Portland</span> homeowners</div>
+            </div>
+            <div>
+              <div class="proof-item__value">Fixed-Price</div>
+              <div class="proof-item__label">Transparent line-item scope before demolition begins</div>
+            </div>
+            <div>
+              <div class="proof-item__value">5-Year</div>
+              <div class="proof-item__label">Written craftsmanship warranty on labor &amp; finish work</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <figure class="hero__frame">
+            <img
+              src="./images/kitchen-remodel.jpg"
+              alt="Custom rift-cut white oak kitchen remodel with waterfall stone island and brushed brass fixtures"
+              width="1248"
+              height="832"
+              fetchpriority="high"
+            >
+            <figcaption class="hero__caption">
+              <div>
+                <div class="hero__caption-title">Custom White Oak &amp; Calacatta Kitchen</div>
+                <div class="hero__caption-meta">210 sq ft &middot; Architectural Signature &middot; 6-Week Build</div>
+              </div>
+              <a href="#quote-calculator" class="hero__caption-cta" data-preset-project="kitchen" data-preset-tier="signature">
+                Price similar &rarr;
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Credentials Strip -->
+    <section class="credentials-band" aria-label="Contractor Credentials">
+      <div class="container">
+        <ul class="credentials-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>Licensed, Bonded &amp; Fully Insured</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Dedicated Schedule &amp; Weekly Updates</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Permits &amp; Structural Engineering Handled</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>On-Site Walkthrough Within 48 Hours</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Portfolio Showcase Section -->
+    <section id="portfolio" class="portfolio-section">
+      <div class="container">
+        <div class="portfolio-header">
+          <div class="section-header">
+            <span class="eyebrow">Selected Work</span>
+            <h2>Recent Residential Transformations</h2>
+            <p>Every project is built with architectural millwork, clean dust containment, and enduring natural materials.</p>
+          </div>
+          <a href="#quote-calculator" class="btn btn--secondary btn--sm">Estimate Your Project &rarr;</a>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Card 1: Kitchen -->
+          <article class="project-card">
+            <div
+              class="project-card__media"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect Craftsman Kitchen Remodel photo"
+              data-lightbox-index="0"
+            >
+              <img
+                src="./images/kitchen-remodel.jpg"
+                alt="Luxury white oak kitchen remodel with Calacatta waterfall island, handmade zellige backsplash, and sunlit black-framed windows"
+                width="1248"
+                height="832"
+                loading="lazy"
+              >
+              <span class="project-card__zoom" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>Kitchen Remodel</span>
+                <span>210 sq ft</span>
+              </div>
+              <h3 class="project-card__title">Rift-Cut White Oak Chef&rsquo;s Kitchen</h3>
+              <p class="project-card__desc">
+                Full gut renovation featuring custom inset oak cabinetry, honed Calacatta waterfall island, plaster range hood, zellige tile backsplash, and wide-plank flooring.
+              </p>
+              <div class="project-card__specs">
+                <span>Duration: <strong class="project-card__spec-val">6 Weeks</strong></span>
+                <span>Tier: <strong class="project-card__spec-val">Bespoke</strong></span>
+              </div>
+              <button type="button" class="project-card__action" data-preset-project="kitchen" data-preset-tier="luxury" data-preset-size="210">
+                <span>Estimate a similar kitchen</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Primary Bath -->
+          <article class="project-card">
+            <div
+              class="project-card__media"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect Spa Primary Bath Remodel photo"
+              data-lightbox-index="1"
+            >
+              <img
+                src="./images/primary-bath.jpg"
+                alt="Spa primary bathroom remodel with curbless glass limestone walk-in shower, freestanding soaking tub, and floating walnut double vanity"
+                width="1248"
+                height="832"
+                loading="lazy"
+              >
+              <span class="project-card__zoom" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>Primary Bath</span>
+                <span>115 sq ft</span>
+              </div>
+              <h3 class="project-card__title">Limestone &amp; Walnut Spa Suite</h3>
+              <p class="project-card__desc">
+                Curbless frameless glass wet-room shower with linear drain, radiant heated stone floors, sculptural soaking tub, and floating walnut double vanity.
+              </p>
+              <div class="project-card__specs">
+                <span>Duration: <strong class="project-card__spec-val">4.5 Weeks</strong></span>
+                <span>Tier: <strong class="project-card__spec-val">Signature</strong></span>
+              </div>
+              <button type="button" class="project-card__action" data-preset-project="bathroom" data-preset-tier="signature" data-preset-size="115">
+                <span>Estimate a similar bath</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Custom Deck & Pergola -->
+          <article class="project-card">
+            <div
+              class="project-card__media"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect Custom Composite Deck and Cedar Pergola photo"
+              data-lightbox-index="2"
+            >
+              <img
+                src="./images/custom-deck.jpg"
+                alt="Custom multi-level warm teak composite deck with dark picture-frame borders, cable railings, recessed step lights, and Western red cedar pergola at twilight"
+                width="1248"
+                height="832"
+                loading="lazy"
+              >
+              <span class="project-card__zoom" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>Custom Deck &amp; Pergola</span>
+                <span>420 sq ft</span>
+              </div>
+              <h3 class="project-card__title">Multi-Level Composite Deck &amp; Cedar Pergola</h3>
+              <p class="project-card__desc">
+                Two-tier warm-teak composite deck with mitered picture-frame borders, steel cable railing, recessed low-voltage step lighting, and heavy cedar pergola.
+              </p>
+              <div class="project-card__specs">
+                <span>Duration: <strong class="project-card__spec-val">3 Weeks</strong></span>
+                <span>Tier: <strong class="project-card__spec-val">Signature</strong></span>
+              </div>
+              <button type="button" class="project-card__action" data-preset-project="deck" data-preset-tier="signature" data-preset-size="420">
+                <span>Estimate a similar deck</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 60-Second Instant Ballpark Quote Calculator -->
+    <section id="quote-calculator" class="calculator-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">60-Second Instant Estimator</span>
+          <h2>Calculate Your Remodeling Ballpark</h2>
+          <p>
+            Configure your project scope below for a realistic <span data-brand="city-short">Portland</span> market range before scheduling your on-site walkthrough.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Left: Interactive Steps -->
+          <div class="calc-panel">
+            <!-- Step 1: Project Type -->
+            <div class="calc-step">
+              <div class="calc-step__head">
+                <h3 class="calc-step__title">
+                  <span class="calc-step__num">1</span>
+                  <span>Choose Project Type</span>
+                </h3>
+                <span class="calc-step__hint">Select one primary scope</span>
+              </div>
+
+              <div class="project-type-grid" role="radiogroup" aria-label="Project Type">
+                <button type="button" id="type-kitchen" class="choice-card is-selected" data-project-type="kitchen" role="radio" aria-checked="true">
+                  <span class="choice-card__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                      <path d="M7 2v20"></path>
+                      <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="choice-card__title">Kitchen Remodel</span>
+                    <span class="choice-card__sub">Cabinets, islands, stone, lighting &amp; layout</span>
+                  </span>
+                </button>
+
+                <button type="button" id="type-bathroom" class="choice-card" data-project-type="bathroom" role="radio" aria-checked="false">
+                  <span class="choice-card__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"></path>
+                      <line x1="10" y1="5" x2="8" y2="7"></line>
+                      <line x1="2" y1="12" x2="22" y2="12"></line>
+                      <line x1="7" y1="19" x2="7" y2="21"></line>
+                      <line x1="17" y1="19" x2="17" y2="21"></line>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="choice-card__title">Bathroom Remodel</span>
+                    <span class="choice-card__sub">Walk-in showers, tile, vanities &amp; tubs</span>
+                  </span>
+                </button>
+
+                <button type="button" id="type-deck" class="choice-card" data-project-type="deck" role="radio" aria-checked="false">
+                  <span class="choice-card__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 9l9-6 9 6"></path>
+                      <path d="M4 10v10"></path>
+                      <path d="M20 10v10"></path>
+                      <path d="M2 16h20"></path>
+                      <path d="M2 20h20"></path>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="choice-card__title">Custom Deck</span>
+                    <span class="choice-card__sub">Composite decking, railings &amp; pergolas</span>
+                  </span>
+                </button>
+
+                <button type="button" id="type-interior" class="choice-card" data-project-type="interior" role="radio" aria-checked="false">
+                  <span class="choice-card__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <path d="M3 9h18"></path>
+                      <path d="M9 21V9"></path>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="choice-card__title">Interior Refresh</span>
+                    <span class="choice-card__sub">Flooring, trim, paint, lighting &amp; built-ins</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Size Slider -->
+            <div class="calc-step">
+              <div class="calc-step__head">
+                <h3 class="calc-step__title">
+                  <span class="calc-step__num">2</span>
+                  <span>Approximate Space Size</span>
+                </h3>
+                <span id="size-step-hint" class="calc-step__hint">Estimated footprint in sq ft</span>
+              </div>
+
+              <div class="slider-readout">
+                <div class="slider-value">
+                  <span id="size-value-display">180</span> <span style="font-size: 0.95rem; font-family: var(--font-sans); font-weight: 600; color: var(--ink-muted);">sq ft</span>
+                </div>
+                <span id="size-scale-label" class="slider-scale-tag">Mid-Size Family Kitchen</span>
+              </div>
+
+              <label for="size-slider" class="sr-only">Project size in square feet</label>
+              <input type="range" id="size-slider" class="range-slider" min="80" max="420" step="10" value="180">
+
+              <div class="slider-bounds">
+                <span id="size-min-label">80 sq ft</span>
+                <span id="size-mid-label">250 sq ft</span>
+                <span id="size-max-label">420 sq ft</span>
+              </div>
+            </div>
+
+            <!-- Step 3: Finish Tier -->
+            <div class="calc-step">
+              <div class="calc-step__head">
+                <h3 class="calc-step__title">
+                  <span class="calc-step__num">3</span>
+                  <span>Finish &amp; Material Tier</span>
+                </h3>
+                <span class="calc-step__hint">Cabinetry, stone, tile &amp; fixtures</span>
+              </div>
+
+              <div class="tier-grid" role="radiogroup" aria-label="Finish Tier">
+                <button type="button" id="tier-essential" class="tier-card" data-tier="essential" role="radio" aria-checked="false">
+                  <div class="tier-card__top">
+                    <span class="tier-card__name">Essential</span>
+                  </div>
+                  <p class="tier-card__desc" data-tier-desc="essential">Durable builder-plus cabinetry, quartz surfaces, clean subway tile &amp; reliable fixtures.</p>
+                </button>
+
+                <button type="button" id="tier-signature" class="tier-card is-selected" data-tier="signature" role="radio" aria-checked="true">
+                  <div class="tier-card__top">
+                    <span class="tier-card__name">Signature</span>
+                    <span class="tier-card__tag">Popular</span>
+                  </div>
+                  <p class="tier-card__desc" data-tier-desc="signature">Semi-custom millwork, designer stone &amp; zellige tile, brushed brass or matte black fixtures.</p>
+                </button>
+
+                <button type="button" id="tier-luxury" class="tier-card" data-tier="luxury" role="radio" aria-checked="false">
+                  <div class="tier-card__top">
+                    <span class="tier-card__name">Bespoke</span>
+                  </div>
+                  <p class="tier-card__desc" data-tier-desc="luxury">Custom rift-cut cabinetry, natural stone slabs, architectural lighting &amp; pro-grade finishes.</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Dynamic Add-Ons -->
+            <div class="calc-step">
+              <div class="calc-step__head">
+                <h3 class="calc-step__title">
+                  <span class="calc-step__num">4</span>
+                  <span>Optional Scope Upgrades</span>
+                </h3>
+                <span class="calc-step__hint">Tailored to your project type</span>
+              </div>
+
+              <div id="addons-container" class="addons-grid" aria-live="polite">
+                <!-- Dynamically populated by app.js based on selected project type -->
+              </div>
+            </div>
+
+            <!-- Step 5: Target Timeline -->
+            <div class="calc-step">
+              <div class="calc-step__head">
+                <h3 class="calc-step__title">
+                  <span class="calc-step__num">5</span>
+                  <span>Target Start Timeline</span>
+                </h3>
+                <span class="calc-step__hint">Helps us reserve crew availability</span>
+              </div>
+
+              <div class="timeline-grid" role="radiogroup" aria-label="Target Timeline">
+                <button type="button" id="timeline-now" class="timeline-btn" data-timeline="Immediate (0–30 days)" data-intent="Priority Fast-Track" role="radio" aria-checked="false">
+                  <div class="timeline-btn__title">Ready Now</div>
+                  <div class="timeline-btn__sub">Within 30 days</div>
+                </button>
+                <button type="button" id="timeline-soon" class="timeline-btn is-selected" data-timeline="Next 1–3 Months" data-intent="High-Intent Active" role="radio" aria-checked="true">
+                  <div class="timeline-btn__title">1&ndash;3 Months</div>
+                  <div class="timeline-btn__sub">Ideal planning window</div>
+                </button>
+                <button type="button" id="timeline-planning" class="timeline-btn" data-timeline="3–6+ Months Out" data-intent="Early Planning" role="radio" aria-checked="false">
+                  <div class="timeline-btn__title">3&ndash;6+ Months</div>
+                  <div class="timeline-btn__sub">Budgeting &amp; design</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sticky Live Ballpark Estimate + Pre-Qualified Lead Summary -->
+          <div class="estimate-sidebar">
+            <div class="estimate-card" aria-live="polite">
+              <div class="estimate-card__eyebrow">Estimated Ballpark Investment</div>
+              <div id="estimate-range-display" class="estimate-range">$42,500 &ndash; $54,000</div>
+              <p class="estimate-subnote">
+                Reflects licensed labor, materials, dust protection &amp; standard permitting in <span data-brand="city">Portland, OR</span>. Exact fixed-price bid provided after walkthrough.
+              </p>
+
+              <div class="estimate-breakdown">
+                <div class="breakdown-row">
+                  <span class="breakdown-row__key">Project Scope</span>
+                  <span id="summary-project" class="breakdown-row__val">Kitchen Remodel</span>
+                </div>
+                <div class="breakdown-row">
+                  <span class="breakdown-row__key">Size &amp; Tier</span>
+                  <span id="summary-size-tier" class="breakdown-row__val">180 sq ft &middot; Signature</span>
+                </div>
+                <div class="breakdown-row">
+                  <span class="breakdown-row__key">Est. Build Duration</span>
+                  <span id="summary-duration" class="breakdown-row__val">5&ndash;7 weeks</span>
+                </div>
+                <div class="breakdown-row">
+                  <span class="breakdown-row__key">Target Start</span>
+                  <span id="summary-timeline" class="breakdown-row__val">Next 1&ndash;3 Months</span>
+                </div>
+                <div id="summary-addons-wrap" hidden>
+                  <div class="breakdown-row" style="margin-bottom: 0.35rem;">
+                    <span class="breakdown-row__key">Selected Upgrades</span>
+                    <span id="summary-addons-count" class="breakdown-row__val">0 selected</span>
+                  </div>
+                  <div id="summary-addons-chips" class="estimate-addons-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lead Capture Card -->
+            <div id="lead-capture-card" class="lead-capture-card">
+              <h3>Lock In Your On-Site Walkthrough</h3>
+              <p class="lead-capture-card__sub">
+                Generate your pre-qualified project summary to share directly with <span data-brand="name">Alder &amp; Stone Remodeling</span>.
+              </p>
+
+              <form id="lead-form" class="lead-form" novalidate>
+                <div id="lead-form-error" class="form-error" hidden></div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label for="lead-name">Full Name *</label>
+                    <input type="text" id="lead-name" name="name" placeholder="Jordan Miller" required autocomplete="name">
+                  </div>
+                  <div class="field-group">
+                    <label for="lead-phone">Phone Number *</label>
+                    <input type="tel" id="lead-phone" name="phone" placeholder="(503) 555-0148" required autocomplete="tel">
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label for="lead-email">Email Address</label>
+                    <input type="email" id="lead-email" name="email" placeholder="jordan@example.com" autocomplete="email">
+                  </div>
+                  <div class="field-group">
+                    <label for="lead-zip">Neighborhood / ZIP *</label>
+                    <input type="text" id="lead-zip" name="zip" placeholder="97205 / Laurelhurst" required autocomplete="postal-code">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="lead-notes">Project Goals (Optional)</label>
+                  <textarea id="lead-notes" name="notes" placeholder="e.g., Hoping to open the wall to the dining room and upgrade to white oak cabinets."></textarea>
+                </div>
+
+                <button type="submit" id="lead-submit-btn" class="btn btn--brass btn--full">
+                  Generate Pre-Qualified Quote Summary
+                </button>
+                <p class="lead-form__note">No obligation &middot; Direct contractor response within 1 business day</p>
+              </form>
+            </div>
+
+            <!-- Pre-Qualified Lead Summary Result Card -->
+            <div id="lead-summary-card" class="lead-summary-card" hidden aria-live="polite">
+              <div class="lead-summary__badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span id="dossier-intent-badge">Pre-Qualified Lead &middot; High-Intent</span>
+              </div>
+              <h3 class="lead-summary__title">Walkthrough Request Ready</h3>
+              <p class="lead-summary__intro">
+                Your scoped project brief for <strong data-brand="name">Alder &amp; Stone Remodeling</strong> is summarized below.
+              </p>
+
+              <div class="lead-dossier">
+                <div class="lead-dossier__row">
+                  <span class="lead-dossier__label">Homeowner</span>
+                  <span id="dossier-homeowner" class="lead-dossier__val"></span>
+                </div>
+                <div class="lead-dossier__row">
+                  <span class="lead-dossier__label">Contact</span>
+                  <span id="dossier-contact" class="lead-dossier__val"></span>
+                </div>
+                <div class="lead-dossier__row">
+                  <span class="lead-dossier__label">Location</span>
+                  <span id="dossier-location" class="lead-dossier__val"></span>
+                </div>
+                <div class="lead-dossier__row">
+                  <span class="lead-dossier__label">Project Scope</span>
+                  <span id="dossier-scope" class="lead-dossier__val"></span>
+                </div>
+                <div class="lead-dossier__row">
+                  <span class="lead-dossier__label">Upgrades</span>
+                  <span id="dossier-upgrades" class="lead-dossier__val"></span>
+                </div>
+                <div class="lead-dossier__row">
+                  <span class="lead-dossier__label">Target Start</span>
+                  <span id="dossier-timeline" class="lead-dossier__val"></span>
+                </div>
+                <div class="lead-dossier__row">
+                  <span class="lead-dossier__label">Ballpark Budget</span>
+                  <span id="dossier-budget" class="lead-dossier__val"></span>
+                </div>
+                <div id="dossier-notes-row" class="lead-dossier__row" hidden>
+                  <span class="lead-dossier__label">Notes</span>
+                  <span id="dossier-notes" class="lead-dossier__val"></span>
+                </div>
+              </div>
+
+              <div class="lead-summary__actions">
+                <button type="button" id="copy-dossier-btn" class="btn btn--primary btn--sm">
+                  Copy Lead Summary
+                </button>
+                <button type="button" id="edit-estimate-btn" class="btn btn--secondary btn--sm">
+                  Edit Estimate
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design-Build Process Section -->
+    <section id="process" class="process-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">How We Build</span>
+          <h2>A Clear, Predictable Remodeling Process</h2>
+          <p>No surprise allowances, vanished crews, or open-ended timelines. You know what happens each week before demo day arrives.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-card__step">01</div>
+            <h3 class="process-card__title">On-Site Walkthrough</h3>
+            <p class="process-card__desc">
+              We visit your home in <span data-brand="city-short">Portland</span>, measure existing conditions, review structural framing, and align on your budget goals.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card__step">02</div>
+            <h3 class="process-card__title">Fixed-Price Scope</h3>
+            <p class="process-card__desc">
+              You receive a line-item proposal, material selection schedule, and permit submission plan so costs are locked in upfront.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card__step">03</div>
+            <h3 class="process-card__title">Clean-Site Build</h3>
+            <p class="process-card__desc">
+              Zip-wall dust barriers, floor protection, daily sweep-ups, and weekly Friday progress walk-throughs with your lead carpenter.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card__step">04</div>
+            <h3 class="process-card__title">5-Year Warranty</h3>
+            <p class="process-card__desc">
+              Final punch-list sign-off, care guide for your new stone and millwork, and a written 5-year workmanship warranty.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Reviews Section -->
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <div class="reviews-header">
+          <div class="section-header">
+            <span class="eyebrow">Homeowner Feedback</span>
+            <h2>Trusted Across <span data-brand="city-short">Portland</span> Neighborhoods</h2>
+            <p>Most of our calendar comes from referrals and repeat homeowners expanding their homes.</p>
+          </div>
+
+          <div class="rating-summary-box" aria-label="Google Rating Summary">
+            <div class="rating-summary-box__score" data-brand="rating">4.9</div>
+            <div>
+              <div class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="rating-summary-box__meta">Google Verified Reviews &middot; <span data-brand="city">Portland, OR</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="rating-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-card__quote">
+              &ldquo;The online ballpark estimator was within 4% of our final fixed-price kitchen proposal. <span data-brand="name">Alder &amp; Stone Remodeling</span> kept dust completely sealed off from the rest of our house and finished two days ahead of schedule.&rdquo;
+            </p>
+            <div class="review-card__author">
+              <span class="review-card__name">Hannah &amp; David K.</span>
+              <span class="review-card__project">Full Kitchen Remodel &middot; <span data-brand="city-short">Portland</span></span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="rating-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-card__quote">
+              &ldquo;Our curbless limestone shower and heated floors look like a boutique hotel. Their tile setter&rsquo;s miters and grout lines are museum-grade, and communication every Friday was effortless.&rdquo;
+            </p>
+            <div class="review-card__author">
+              <span class="review-card__name">Marcus T.</span>
+              <span class="review-card__project">Primary Bath Renovation &middot; <span data-brand="city-short">Portland</span></span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="rating-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-card__quote">
+              &ldquo;They engineered our two-tier composite deck and cedar pergola from permit to final inspection. Every step light, cable tension, and picture-frame miter is tight and rock-solid.&rdquo;
+            </p>
+            <div class="review-card__author">
+              <span class="review-card__name">Rachel &amp; Ben S.</span>
+              <span class="review-card__project">Custom Composite Deck &amp; Pergola &middot; <span data-brand="city-short">Portland</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Conversion Banner -->
+    <section class="cta-banner">
+      <div class="container cta-banner__inner">
+        <div class="cta-banner__copy">
+          <h2>Ready to Plan Your <span data-brand="city-short">Portland</span> Remodel?</h2>
+          <p>Start with our 60-second ballpark calculator or call our project team directly to schedule an on-site walkthrough.</p>
+        </div>
+        <div class="cta-banner__actions">
+          <a href="#quote-calculator" class="btn btn--brass">Open Quote Calculator</a>
+          <a href="tel:5035550194" class="btn cta-banner__phone" data-brand-tel="phone">
+            Call <span data-brand="phone">(503) 555-0194</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="footer-brand">
+        <span class="brand-monogram" data-brand="initials" aria-hidden="true">AS</span>
+        <div>
+          <div class="footer-brand__name" data-brand="name">Alder &amp; Stone Remodeling</div>
+          <div>Serving <span data-brand="city">Portland, OR</span> &amp; Surrounding Areas &middot; <span data-brand="rating">4.9</span>&#9733; Rated</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#quote-calculator">Quote Calculator</a>
+        <a href="#process">Process</a>
+        <a href="#reviews">Reviews</a>
+        <a href="tel:5035550194" data-brand-tel="phone"><span data-brand="phone">(503) 555-0194</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Portfolio Lightbox Modal -->
+  <div id="portfolio-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox__dialog">
+      <button type="button" id="lightbox-close" class="lightbox__close" aria-label="Close project preview">&times;</button>
+      <div class="lightbox__img-wrap">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox__body">
+        <div>
+          <div id="lightbox-meta" class="lightbox__meta"></div>
+          <h3 id="lightbox-title" class="lightbox__title"></h3>
+          <p id="lightbox-desc" class="lightbox__desc"></p>
+        </div>
+        <button type="button" id="lightbox-estimate-btn" class="btn btn--primary btn--sm">
+          Estimate Similar Project &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
