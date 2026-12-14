@@ -144,8 +144,28 @@ p {
    ========================================================================== */
 
 html.is-clean-mode .personalizer-shell,
-body.is-clean-mode .personalizer-shell {
+body.is-clean-mode .personalizer-shell,
+html.is-clean-mode .hide-in-clean-mode,
+body.is-clean-mode .hide-in-clean-mode {
   display: none !important;
+}
+
+.personalizer-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-on-dark-muted);
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-xs);
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  white-space: nowrap;
+}
+
+.personalizer-hub-link:hover {
+  color: var(--ink-on-dark);
+  background: rgba(247, 244, 238, 0.08);
 }
 
 .personalizer-shell {
@@ -1567,6 +1587,10 @@ body.is-clean-mode .personalizer-shell {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.65rem;
+}
+
+.lead-summary__actions .lead-summary__bridge {
+  grid-column: 1 / -1;
 }
 
 /* ==========================================================================
