@@ -666,25 +666,96 @@
     .dunning-timeline {
       gap: 6px;
     }
+    .header-nav {
+      display: none;
+    }
     .dunning-badge {
       font-size: 11px;
       padding: 6px 10px;
     }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .header-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+  .header-nav a:hover {
+    color: var(--text);
+  }
+  @media (max-width: 900px) {
+    .header-nav {
+      display: none;
+    }
+  }
+
+  .handoff-banner {
+    max-width: 1300px;
+    margin: 18px auto 0;
+    padding: 0 24px;
+  }
+  .handoff-banner__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: rgba(46, 196, 182, 0.1);
+    border: 1px solid rgba(46, 196, 182, 0.28);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .handoff-banner__inner a {
+    color: var(--accent-2);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .handoff-banner__inner a:hover {
+    text-decoration: underline;
   }
 </style>
 </head>
 <body>
 
 <header>
-  <a href="/contractor-automation-starter-pack/sales/index.html" class="brand">
+  <a href="../sales/index.html" class="brand">
     <div class="brand-mark">C</div>
     <div class="brand-text">
       <div class="brand-title">ContractorOS</div>
       <div class="brand-subtitle">Automation Starter Pack</div>
     </div>
   </a>
-  <div class="pill"><span class="dot"></span> Live Sandbox Demo</div>
+  <div class="header-right">
+    <nav class="header-nav" aria-label="Demo Navigation">
+      <a href="../index.html">Demo Hub</a>
+      <a href="../sales/index.html">Sales Page</a>
+      <a href="../remodel-preview/index.html">Remodel Preview</a>
+      <a href="https://krib-labz.vercel.app/" target="_blank" rel="noopener">Krib Labz &#8599;</a>
+    </nav>
+    <div class="pill"><span class="dot"></span> Live Sandbox Demo</div>
+  </div>
 </header>
+
+<div id="handoffBanner" class="handoff-banner hidden">
+  <div class="handoff-banner__inner">
+    <div id="handoffBannerText">Live lead received from Remodeling Showcase.</div>
+    <a id="handoffBackLink" href="../remodel-preview/index.html">&larr; Back to Remodel Showcase</a>
+  </div>
+</div>
 
 <main>
   <!-- Left Side: Control Deck -->
@@ -730,6 +801,7 @@
           <select id="service">
             <option value="Repair">Repair Service</option>
             <option value="Installation">New Installation</option>
+            <option value="Remodel">Remodeling / Design-Build</option>
             <option value="Maintenance">Regular Maintenance</option>
             <option value="Emergency">Emergency Call-Out</option>
           </select>
@@ -771,8 +843,8 @@
           <input id="estValid" type="date" />
         </div>
         <div>
-          <label>Tax Rate (Percentage)</label>
-          <input id="estTax" type="number" step="0.01" value="0.06" />
+          <label>Tax Rate (Decimal, e.g. 0.06)</label>
+          <input id="estTax" type="number" step="0.01" value="0.06" oninput="renderLines()" />
         </div>
         <div>
           <label>Pricing Class</label>
@@ -842,7 +914,7 @@
       <div class="form-row">
         <div>
           <label>Payment Terms</label>
-          <select id="invTerms"><option>Net 14</option><option>Net 30</option><option>COD</option></select>
+          <select id="invTerms" onchange="syncInvoice()"><option>Net 14</option><option>Net 30</option><option>COD</option></select>
         </div>
         <div>
           <label>Retainage Rate</label>
@@ -896,10 +968,10 @@
             <div style="font-size:10px; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em; font-weight:700; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">Twilio SMS Stream Preview</div>
             <div class="sms-bubble sent">
               <b>System Dispatcher</b><br/>
-              Hi! We received your request for contracting service. Ken has initialized your booking link: <span style="text-decoration:underline;color:var(--accent-2); word-break: break-all;">cal.com/apex-crew/site-visit</span>
+              Hi! We received your request for contracting service. Our team has initialized your booking link: <span id="smsBookingLink" style="text-decoration:underline;color:var(--accent-2); word-break: break-all;">cal.com/apex-crew/site-visit</span>
             </div>
             <div class="sms-bubble received hidden" id="smsClientReply">
-              <b>Client (Maria)</b><br/>
+              <b id="smsClientName">Client (Maria)</b><br/>
               Perfect! Just selected tomorrow at 2 PM. Thanks for the quick reply!
             </div>
           </div>
@@ -910,8 +982,8 @@
           <div class="pdf" id="estimatePreview">
             <div class="pdf-header">
               <div>
-                <div class="pdf-brand-title">Apex Crew Contracting</div>
-                <div class="pdf-meta">123 Build Lane &bull; Pittsburgh, PA 15201<br/>lic. #PA-9831A</div>
+                <div class="pdf-brand-title" id="estBrandTitle">Apex Crew Contracting</div>
+                <div class="pdf-meta" id="estBrandMeta">123 Build Lane &bull; Pittsburgh, PA 15201<br/>lic. #PA-9831A</div>
               </div>
               <div style="text-align:right">
                 <div style="font-family: var(--font-heading); font-weight: 800; font-size:16px; letter-spacing:-0.01em; color:#0f172a;">ESTIMATE</div>
@@ -938,8 +1010,8 @@
           <div class="pdf" id="invoicePreview">
             <div class="pdf-header">
               <div>
-                <div class="pdf-brand-title">Apex Crew Contracting</div>
-                <div class="pdf-meta">123 Build Lane &bull; Pittsburgh, PA 15201<br/>lic. #PA-9831A</div>
+                <div class="pdf-brand-title" id="invBrandTitle">Apex Crew Contracting</div>
+                <div class="pdf-meta" id="invBrandMeta">123 Build Lane &bull; Pittsburgh, PA 15201<br/>lic. #PA-9831A</div>
               </div>
               <div style="text-align:right">
                 <div style="font-family: var(--font-heading); font-weight: 800; font-size:16px; letter-spacing:-0.01em; color:#0f172a;">INVOICE</div>
@@ -1015,7 +1087,38 @@
 
 <script>
 const $ = id => document.getElementById(id);
-const money = n => "$" + Number(n).toFixed(2);
+const money = n => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const slugify = s => (String(s || "apexcrew").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 24) || "apexcrew");
+
+function formatIsoDate(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+const DEFAULT_BRAND = {
+  company: "Apex Crew Contracting",
+  meta: "123 Build Lane • Pittsburgh, PA 15201",
+  license: "lic. #PA-9831A",
+  slug: "apexcrew",
+  calSlug: "apex-crew"
+};
+let brand = { ...DEFAULT_BRAND };
+let leadSourceLabel = "Website Form";
+
+function applyBrand() {
+  const metaHtml = `${esc(brand.meta)}<br/>${esc(brand.license)}`;
+  if ($("estBrandTitle")) $("estBrandTitle").textContent = brand.company;
+  if ($("estBrandMeta")) $("estBrandMeta").innerHTML = metaHtml;
+  if ($("invBrandTitle")) $("invBrandTitle").textContent = brand.company;
+  if ($("invBrandMeta")) $("invBrandMeta").innerHTML = metaHtml;
+  if ($("smsBookingLink")) $("smsBookingLink").textContent = `cal.com/${brand.calSlug}/site-visit`;
+}
+
 let lines = [];
 let totals = { subtotal: 0, tax: 0, total: 0 };
 let state = { 
@@ -1035,7 +1138,7 @@ function log(msg, type="info") {
   else if (type === "warn") icon = "⚠️";
   else if (type === "err") icon = "❌";
   else if (type === "api") icon = "⚡";
-  line.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-icon">${icon}</span> ${msg}`;
+  line.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-icon">${icon}</span> ${esc(msg)}`;
   consoleEl.appendChild(line);
   consoleEl.scrollTop = consoleEl.scrollHeight;
 }
@@ -1043,7 +1146,7 @@ function log(msg, type="info") {
 function toast(msg, kind="ok") {
   const el = document.createElement("div");
   el.className = "toast";
-  el.innerHTML = `<span class="dot" style="background:var(--${kind === 'ok' ? 'ok' : kind === 'warn' ? 'warn' : 'err'})"></span>${msg}`;
+  el.innerHTML = `<span class="dot" style="background:var(--${kind === 'ok' ? 'ok' : kind === 'warn' ? 'warn' : 'err'})"></span>${esc(msg)}`;
   $("toasts").appendChild(el);
   setTimeout(() => el.remove(), 5000);
 }
@@ -1076,7 +1179,7 @@ function autoFill() {
   
   $("estClient").value = "Maria Gonzalez";
   $("estAddress").value = "214 Liberty Ave, Pittsburgh PA 15222";
-  $("estValid").value = "2026-08-12";
+  $("estValid").value = formatIsoDate(30);
   
   lines = [
     { desc: "Kitchen faucet replacement service", qty: 1, unit: "ea", price: 320.00 },
@@ -1099,11 +1202,19 @@ function autoFill() {
   toast("Simulation Autofilled Successfully", "ok");
 }
 
-function resetDemo() {
-  ["fullName","phone","email","address","service","notes","estClient","estAddress","lineDesc","lineQty","lineUnit","linePrice","estValid","estTax","invJob","invDeposit"].forEach(id => {
+function resetDemo(preserveBrand = false) {
+  ["fullName","phone","email","address","notes","estClient","estAddress","lineDesc","lineQty","lineUnit","linePrice","estValid","estTax","invJob","invDeposit"].forEach(id => {
     const el = $(id);
-    if (el) el.value = id === "estTax" ? "0.06" : id === "lineQty" ? "1" : "";
+    if (el) el.value = id === "estTax" ? "0.06" : id === "lineQty" ? "1" : id === "estValid" ? formatIsoDate(30) : "";
   });
+  if ($("service")) $("service").value = "Repair";
+
+  if (!preserveBrand) {
+    brand = { ...DEFAULT_BRAND };
+    leadSourceLabel = "Website Form";
+    applyBrand();
+    if ($("handoffBanner")) $("handoffBanner").classList.add("hidden");
+  }
   
   lines = [];
   totals = { subtotal: 0, tax: 0, total: 0 };
@@ -1133,7 +1244,7 @@ function resetDemo() {
   
   $("invNum").innerText = "#INV-Pending";
   $("invBody").innerHTML = `<div style="color: #64748b; text-align: center; padding: 40px 0; font-size: 13px;">Invoice will be generated dynamically upon signing the estimate.</div>`;
-  $("invoicePaymentLink").innerHTML = "Stripe Payment Link: <b>pay.apexcrew.demo/INV-Pending</b>";
+  $("invoicePaymentLink").innerHTML = `Stripe Payment Link: <b>pay.${esc(brand.slug)}.demo/INV-Pending</b>`;
   
   $("dunningTimelineContainer").classList.add('hidden');
   document.querySelectorAll('.dunning-badge').forEach(el => el.classList.remove('active'));
@@ -1143,7 +1254,7 @@ function resetDemo() {
   
   updateInvoiceStatusUI();
   
-  $("logConsole").innerHTML = `<div class="log-line text-muted">[System] Ready to run automation simulations. Click "Auto-fill dummy data" or submit forms to trigger n8n templates.</div>`;
+  $("logConsole").innerHTML = `<div class="log-line text-muted">[System] Ready to run automation simulations. Click "Autofill End-to-End Flow" or submit forms to trigger n8n templates.</div>`;
   log("Sandbox simulator reset successfully.", "warn");
 }
 
@@ -1156,16 +1267,19 @@ function submitIntake(silent) {
     service: $("service").value, 
     notes: $("notes").value.trim(),
     contact_method: $("contactMethod").value, 
-    source: "Website Form"
+    source: leadSourceLabel
   };
   
-  if (!payload.full_name || !payload.phone || !payload.email || !payload.address) {
+  if (!payload.full_name || !payload.phone || (!payload.email && !silent) || !payload.address) {
     toast("Please enter Name, Phone, Email and Address", "err");
     log("Validation Error: Missing required intake contact fields.", "err");
     return;
   }
   
   state.intake = "submitted";
+  const displayEmail = payload.email || "Not provided (SMS primary)";
+  const firstName = payload.full_name.split(/\s+/)[0] || "Client";
+  if ($("smsClientName")) $("smsClientName").textContent = `Client (${firstName})`;
   
   // Update CRM Preview Content
   $("intakePreview").innerHTML = `
@@ -1174,14 +1288,14 @@ function submitIntake(silent) {
       <span class="tag tag-ok">recLead1042</span>
     </div>
     <div style="display:grid; grid-template-columns: 1fr; gap:6px; font-size:13px; line-height:1.6;">
-      <div><b>Name:</b> ${payload.full_name}</div>
-      <div><b>Phone:</b> ${payload.phone}</div>
-      <div><b>Email:</b> ${payload.email}</div>
-      <div><b>Address:</b> ${payload.address}</div>
-      <div><b>Service Type:</b> <span class="tag tag-ok">${payload.service}</span></div>
-      <div><b>Source:</b> ${payload.source}</div>
+      <div><b>Name:</b> ${esc(payload.full_name)}</div>
+      <div><b>Phone:</b> ${esc(payload.phone)}</div>
+      <div><b>Email:</b> ${esc(displayEmail)}</div>
+      <div><b>Address:</b> ${esc(payload.address)}</div>
+      <div><b>Service Type:</b> <span class="tag tag-ok">${esc(payload.service)}</span></div>
+      <div><b>Source:</b> ${esc(payload.source)}</div>
     </div>
-    <div style="margin-top:10px; font-size:13px;"><b>Customer Details:</b><div style="color:var(--muted); font-size:12px; font-style:italic;">"${payload.notes || 'None'}"</div></div>
+    <div style="margin-top:10px; font-size:13px;"><b>Customer Details:</b><div style="color:var(--muted); font-size:12px; font-style:italic;">"${esc(payload.notes || 'None')}"</div></div>
     <div class="stack" style="margin-top:14px; border-top:1px solid rgba(255,255,255,0.05); padding-top:10px;">
       <span class="tag tag-ok">Airtable Created</span>
       <span class="tag tag-ok">SMS Notification Queued</span>
@@ -1189,10 +1303,7 @@ function submitIntake(silent) {
     </div>
   `;
   
-  if (window.innerWidth <= 640) {
-    // Stacks grid-like crm key values neatly
-  } else {
-    // Normal 2col table info layout
+  if (window.innerWidth > 640) {
     $("intakePreview").querySelector('div[style*="display:grid"]').style.gridTemplateColumns = "repeat(2,1fr)";
   }
   
@@ -1205,7 +1316,7 @@ function submitIntake(silent) {
   log(`Intake Webhook Triggered for: ${payload.full_name}`, "api");
   log(`[Airtable] Lead Record successfully created in base "ContractorOS" -> table "Leads".`, "ok");
   log(`[Twilio API] Sent auto-response SMS template to ${payload.phone}`, "ok");
-  log(`[Cal.com] Created site-visit event hook. Sent dispatch link to ${payload.email}`, "ok");
+  log(`[Cal.com] Created site-visit event hook. Sent dispatch link to ${displayEmail}`, "ok");
   
   updateTracker();
   showPreviewTab(1);
@@ -1246,10 +1357,10 @@ function renderLines() {
       const displayPrice = l.price * multiplier;
       return `
         <tr style="border-bottom: 1px solid rgba(255,255,255,0.05)">
-          <td style="padding:8px 6px;">${l.desc} ${isEmergency ? '(Emergency +25%)' : ''}</td>
+          <td style="padding:8px 6px;">${esc(l.desc)} ${isEmergency ? '(Emergency +25%)' : ''}</td>
           <td align="center" style="padding:8px 6px;">${l.qty}</td>
-          <td align="center" style="padding:8px 6px;">${l.unit}</td>
-          <td align="right" style="padding:8px 6px;">$${(l.qty * displayPrice).toFixed(2)}</td>
+          <td align="center" style="padding:8px 6px;">${esc(l.unit)}</td>
+          <td align="right" style="padding:8px 6px;">${money(l.qty * displayPrice)}</td>
           <td align="center" style="padding:8px 6px;"><button class="secondary" onclick="removeLine(${i})" style="padding: 2px 6px; font-size:11px;">x</button></td>
         </tr>
       `;
@@ -1289,17 +1400,17 @@ function generateEstimate() {
 function renderEstimatePDF() {
   const client = $("estClient").value.trim() || "Maria Gonzalez";
   const address = $("estAddress").value.trim() || "214 Liberty Ave, Pittsburgh PA";
-  const valid = $("estValid").value || "2026-08-12";
+  const valid = $("estValid").value || formatIsoDate(30);
   
   const isEmergency = $("estUrgency").value === "Emergency";
   const multiplier = isEmergency ? 1.25 : 1.0;
   
   const rows = lines.map(l => `
     <tr>
-      <td>${l.desc}</td>
+      <td>${esc(l.desc)}</td>
       <td align="center">${l.qty}</td>
-      <td align="center">${l.unit}</td>
-      <td align="right">$${(l.qty * l.price * multiplier).toFixed(2)}</td>
+      <td align="center">${esc(l.unit)}</td>
+      <td align="right">${money(l.qty * l.price * multiplier)}</td>
     </tr>
   `).join("");
   
@@ -1307,13 +1418,13 @@ function renderEstimatePDF() {
     <div class="pdf-grid-info">
       <div class="pdf-info-block">
         <b>Client Account</b>
-        <strong>${client}</strong>
-        <div style="font-size:11px; color:#64748b; margin-top:2px;">${address}</div>
+        <strong>${esc(client)}</strong>
+        <div style="font-size:11px; color:#64748b; margin-top:2px;">${esc(address)}</div>
       </div>
       <div class="pdf-info-block" style="text-align: right;">
         <b>Validation Details</b>
-        <div>Date: 2026-07-12</div>
-        <div>Expires: ${valid}</div>
+        <div>Date: ${formatIsoDate(0)}</div>
+        <div>Expires: ${esc(valid)}</div>
       </div>
     </div>
     
@@ -1355,7 +1466,7 @@ function sendEstimate() {
   
   // Log events
   log("Triggering n8n Workflow: Dispatching Estimate to Client...", "api");
-  log("[n8n Node] Generates dynamic WeasyPrint PDF link: pdf.apexcrew.demo/EST-1042.pdf", "ok");
+  log(`[n8n Node] Generates dynamic WeasyPrint PDF link: pdf.${brand.slug}.demo/EST-1042.pdf`, "ok");
   log("[n8n Node] Sent PandaDoc Signature Invitation to client email.", "ok");
   log(`[Twilio API] SMS signature link sent to client phone.`, "ok");
   
@@ -1402,7 +1513,7 @@ function syncInvoice() {
     state.invoice.status = state.invoice.status === "paid" ? "paid" : "unpaid";
     
     $("invNum").innerText = "#INV-1042-EST";
-    $("invoicePaymentLink").innerHTML = `Stripe Payment Link: <b>pay.apexcrew.demo/INV-1042-EST</b>`;
+    $("invoicePaymentLink").innerHTML = `Stripe Payment Link: <b>pay.${esc(brand.slug)}.demo/INV-1042-EST</b>`;
     $("btnDownloadInv").classList.remove('hidden');
     
     // Generate Invoice PDF rows
@@ -1410,10 +1521,10 @@ function syncInvoice() {
     const multiplier = isEmergency ? 1.25 : 1.0;
     const rows = lines.map(l => `
       <tr>
-        <td>${l.desc}</td>
+        <td>${esc(l.desc)}</td>
         <td align="center">${l.qty}</td>
-        <td align="center">${l.unit}</td>
-        <td align="right">$${(l.qty * l.price * multiplier).toFixed(2)}</td>
+        <td align="center">${esc(l.unit)}</td>
+        <td align="right">${money(l.qty * l.price * multiplier)}</td>
       </tr>
     `).join("");
     
@@ -1421,13 +1532,13 @@ function syncInvoice() {
       <div class="pdf-grid-info">
         <div class="pdf-info-block">
           <b>Billing Address</b>
-          <strong>${client}</strong>
-          <div style="font-size:11px; color:#64748b; margin-top:2px;">${address}</div>
+          <strong>${esc(client)}</strong>
+          <div style="font-size:11px; color:#64748b; margin-top:2px;">${esc(address)}</div>
         </div>
         <div class="pdf-info-block" style="text-align: right;">
           <b>Financial Sync</b>
-          <div>Job Reference: ${jobID}</div>
-          <div>Terms: ${$("invTerms").value}</div>
+          <div>Job Reference: ${esc(jobID)}</div>
+          <div>Terms: ${esc($("invTerms").value)}</div>
         </div>
       </div>
       
@@ -1450,14 +1561,14 @@ function syncInvoice() {
       <div class="total-row" style="flex-direction:column; align-items:flex-end; gap:6px; border-top:1px dashed #cbd5e1; font-size:11.5px;">
         <div style="color:#475569;">Gross Invoice Total: <b>${money(totals.total)}</b></div>
         <div style="color:#475569;">Less Deposit Collected: <b>${money(deposit)}</b></div>
-        ${retainageAmt > 0 ? `<div style="color:#ef4444;">Less Retainage (${$("invRetainage").value}%): <b>${money(retainageAmt)}</b></div>` : ''}
+        ${retainageAmt > 0 ? `<div style="color:#ef4444;">Less Retainage (${esc($("invRetainage").value)}%): <b>${money(retainageAmt)}</b></div>` : ''}
         <div style="font-size:13px; color:#0f172a; margin-top:6px; font-weight:800;">Net Balance Due: <span style="font-size:15px; color:#0f172a;">${money(balance)}</span></div>
       </div>
     `;
   } else {
     $("invNum").innerText = "#INV-Pending";
     $("invBody").innerHTML = `<div style="color: #64748b; text-align: center; padding: 40px 0; font-size: 13px;">Create and send an estimate first.</div>`;
-    $("invoicePaymentLink").innerHTML = "Stripe Payment Link: <b>pay.apexcrew.demo/INV-Pending</b>";
+    $("invoicePaymentLink").innerHTML = `Stripe Payment Link: <b>pay.${esc(brand.slug)}.demo/INV-Pending</b>`;
     $("btnDownloadInv").classList.add('hidden');
   }
   
@@ -1614,6 +1725,142 @@ function downloadPDF(type) {
     log(`[PDF Generator] Error generating file download: ${err}`, "err");
   });
 }
+
+function hydrateFromQueryParams() {
+  if ($("estValid") && !$("estValid").value) {
+    $("estValid").value = formatIsoDate(30);
+  }
+  const params = new URLSearchParams(window.location.search);
+  const company = (params.get("company") || "").trim();
+  const name = (params.get("name") || "").trim();
+  if (!company && !name) {
+    applyBrand();
+    return;
+  }
+
+  const city = (params.get("city") || "").trim();
+  const cphone = (params.get("cphone") || "").trim();
+  const phone = (params.get("phone") || "").trim();
+  const email = (params.get("email") || "").trim();
+  const address = (params.get("address") || city || "Client Residence").trim();
+  const project = (params.get("project") || "Home Remodel").trim();
+  const size = Number(params.get("size")) || 0;
+  const tier = (params.get("tier") || "Signature").trim();
+  const timeline = (params.get("timeline") || "").trim();
+  const intent = (params.get("intent") || "Pre-Qualified").trim();
+  const duration = (params.get("duration") || "").trim();
+  const low = Number(params.get("low")) || 0;
+  const high = Number(params.get("high")) || 0;
+  const notesParam = (params.get("notes") || "").trim();
+
+  if (company) {
+    brand = {
+      company: company,
+      meta: [city, cphone].filter(Boolean).join(" • ") || DEFAULT_BRAND.meta,
+      license: "Licensed & Insured • Pre-Qualified Proposal",
+      slug: slugify(company),
+      calSlug: company.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || DEFAULT_BRAND.calSlug
+    };
+    applyBrand();
+  }
+
+  leadSourceLabel = `Remodel Quote Calculator (${intent})`;
+
+  // Show handoff banner with back-link preserving contractor brand
+  const banner = $("handoffBanner");
+  if (banner) {
+    const scopeSummary = `${project}${size ? ` (${size.toLocaleString("en-US")} sq ft)` : ""} · ${tier} Tier`;
+    $("handoffBannerText").innerHTML = `<strong>Live Handoff Active:</strong> Imported pre-qualified <strong>${esc(scopeSummary)}</strong> lead for <strong>${esc(brand.company)}</strong>.`;
+    const backParams = new URLSearchParams();
+    if (company) backParams.set("name", company);
+    if (city) backParams.set("city", city);
+    if (cphone) backParams.set("phone", cphone);
+    $("handoffBackLink").setAttribute("href", "../remodel-preview/index.html" + (backParams.toString() ? "?" + backParams.toString() : ""));
+    banner.classList.remove("hidden");
+  }
+
+  // Parse optional upgrades
+  let parsedAddons = [];
+  try {
+    const rawAddons = params.get("addons");
+    if (rawAddons) {
+      const arr = JSON.parse(rawAddons);
+      if (Array.isArray(arr)) {
+        parsedAddons = arr.filter(a => a && a.label && Number(a.price) > 0);
+      }
+    }
+  } catch (e) {
+    parsedAddons = [];
+  }
+
+  // Compose combined notes
+  const summaryParts = [
+    `Scope: ${project}${size ? ` (${size.toLocaleString("en-US")} sq ft)` : ""} — ${tier} Tier`,
+    timeline ? `Target Start: ${timeline}` : "",
+    duration ? `Est. Build: ${duration}` : "",
+    low && high ? `Calculator Ballpark: ${money(low)} – ${money(high)}` : "",
+    notesParam ? `Homeowner Notes: ${notesParam}` : ""
+  ].filter(Boolean);
+
+  $("fullName").value = name || "Jordan Miller";
+  $("phone").value = phone || "(503) 555-0148";
+  $("email").value = email;
+  $("address").value = address;
+  $("service").value = "Remodel";
+  $("notes").value = summaryParts.join(" | ");
+  $("contactMethod").value = "SMS";
+
+  $("logConsole").innerHTML = "";
+  log(`[Webhook] Incoming pre-qualified lead from Remodel Showcase (${brand.company})`, "api");
+  submitIntake(true);
+
+  // Populate Estimate Builder
+  $("estClient").value = $("fullName").value;
+  $("estAddress").value = $("address").value;
+  $("estValid").value = formatIsoDate(30);
+
+  const midpoint = low && high ? Math.round(((low + high) / 2) / 100) * 100 : 28000;
+  const addonSum = parsedAddons.reduce((s, a) => s + Number(a.price), 0);
+  const coreSubtotal = Math.max(4500, Math.round((midpoint - addonSum) / 100) * 100);
+  const laborPortion = Math.round((coreSubtotal * 0.56) / 100) * 100;
+  const materialsPortion = Math.max(1500, coreSubtotal - laborPortion);
+
+  lines = [
+    {
+      desc: `${project} — ${tier} Tier Construction, Demolition & Licensed Trade Labor`,
+      qty: size || 1,
+      unit: size ? "sq ft" : "pkg",
+      price: size ? +(laborPortion / size).toFixed(2) : laborPortion
+    },
+    {
+      desc: `${project} — ${tier} Finish Materials, Millwork, Permitting & Dust Containment`,
+      qty: 1,
+      unit: "pkg",
+      price: materialsPortion
+    }
+  ];
+
+  parsedAddons.forEach(addon => {
+    lines.push({
+      desc: `Upgrade: ${addon.label}`,
+      qty: 1,
+      unit: "ea",
+      price: Number(addon.price)
+    });
+  });
+
+  renderLines();
+  generateEstimate();
+
+  // Pre-fill a 25% deposit ready for Step 3 once estimate is sent
+  $("invJob").value = "WO-1042";
+  $("invDeposit").value = String(Math.round((totals.total * 0.25) / 100) * 100);
+
+  log(`[Estimate Builder] Compiled ${lines.length} itemized lines matching ${tier} Tier scope.`, "ok");
+  toast("Pre-qualified lead imported! Click 'Send to Client' to simulate e-sign.", "ok");
+}
+
+hydrateFromQueryParams();
 </script>
 </body>
 </html>

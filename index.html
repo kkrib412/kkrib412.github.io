@@ -3,546 +3,1101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kenny Kriberney — AI Application Developer</title>
-  <meta name="description" content="Systems veteran turned AI application builder. 15+ years of technical depth, now shipping AI-powered tools and integrating LLMs into production workflows.">
+  <title>Krib Labz — Live Contractor Demos &amp; Automation Sandboxes</title>
+  <meta name="description" content="Interactive client showcases and automation sandboxes built by Kenny Kriberney at Krib Labz. Test live contractor quote calculators, prospect rebranding, and end-to-end ContractorOS workflows.">
+  <meta property="og:title" content="Krib Labz — Live Contractor Demos &amp; Automation Sandboxes">
+  <meta property="og:description" content="Explore live remodeling contractor previews, instant quote calculators, and the ContractorOS operations automation simulator.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kkrib412.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0a0a0f;
-      --bg-card: #12121a;
-      --bg-card-hover: #1a1a28;
-      --accent: #00b4d8;
-      --accent-dim: #0077b6;
-      --purple: #7c3aed;
-      --text: #e8e8ef;
-      --text-dim: #8888a0;
-      --text-muted: #555570;
-      --border: #1e1e30;
-      --gradient: linear-gradient(135deg, #00b4d8, #7c3aed);
+      --bg-canvas: #f6f4ef;
+      --bg-surface: #ffffff;
+      --bg-subtle: #ede8df;
+      --bg-dark: #141c1a;
+      --bg-dark-elevated: #1c2825;
+
+      --ink-primary: #181816;
+      --ink-secondary: #4c4a45;
+      --ink-muted: #757168;
+      --ink-on-dark: #f5f2eb;
+      --ink-on-dark-muted: #b7b3a9;
+
+      --accent-pine: #1d443b;
+      --accent-pine-hover: #14322b;
+      --accent-brass: #b97834;
+      --accent-brass-hover: #9f6324;
+      --accent-brass-soft: #f5ebd9;
+
+      --border-subtle: rgba(24, 24, 22, 0.1);
+      --border-strong: rgba(24, 24, 22, 0.2);
+      --border-on-dark: rgba(245, 242, 235, 0.14);
+
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --shadow-sm: 0 4px 16px rgba(20, 28, 26, 0.06);
+      --shadow-md: 0 14px 36px rgba(20, 28, 26, 0.09);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --container-max: 1160px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
-    a:hover { color: #48cae4; }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
 
-    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    /* === NAV === */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(10,10,15,0.85);
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-brass);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.9);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+      border-bottom: 1px solid var(--border-subtle);
     }
-    nav .container {
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .nav-logo {
-      font-weight: 700; font-size: 18px;
-      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .nav-links { display: flex; gap: 24px; }
-    .nav-links a { color: var(--text-dim); font-size: 14px; font-weight: 500; }
-    .nav-links a:hover { color: var(--accent); }
 
-    /* === HERO === */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center;
-      padding-top: 80px;
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
     }
-    .hero-content { width: 100%; }
-    .hero-tag {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px; color: var(--accent);
-      background: rgba(0,180,216,0.08);
-      border: 1px solid rgba(0,180,216,0.2);
-      padding: 6px 14px; border-radius: 20px;
-      margin-bottom: 20px;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
     }
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 56px);
-      font-weight: 800; line-height: 1.1;
-      margin-bottom: 16px;
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
     }
-    .hero h1 span {
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
     }
-    .hero p {
-      font-size: 18px; color: var(--text-dim);
-      max-width: 600px; margin-bottom: 32px;
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.015em;
     }
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .site-nav a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: color 180ms var(--ease);
+    }
+
+    .site-nav a:hover {
+      color: var(--ink-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 24px; border-radius: 8px;
-      font-size: 15px; font-weight: 600;
-      transition: all 0.2s; cursor: pointer; border: none;
-    }
-    .btn-primary {
-      background: var(--gradient); color: white;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,180,216,0.3); }
-    .btn-secondary {
-      background: transparent; color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* === SECTIONS === */
-    section { padding: 80px 0; }
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px; color: var(--accent);
-      text-transform: uppercase; letter-spacing: 0.1em;
-      margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: 32px; font-weight: 700;
-      margin-bottom: 40px;
-    }
-
-    /* === ABOUT === */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .about-text p { color: var(--text-dim); margin-bottom: 16px; font-size: 16px; }
-    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      transition: border-color 0.2s;
-    }
-    .stat-card:hover { border-color: var(--accent-dim); }
-    .stat-number {
-      font-size: 28px; font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
-
-    /* === SKILLS === */
-    .skills-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-    .skill-group {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      transition: border-color 0.2s;
-    }
-    .skill-group:hover { border-color: var(--accent-dim); }
-    .skill-group h3 {
-      font-size: 15px; font-weight: 600;
-      margin-bottom: 12px;
-      color: var(--accent);
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-tag {
-      font-size: 13px; color: var(--text-dim);
-      background: rgba(255,255,255,0.04);
-      padding: 4px 12px; border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    /* === PROJECTS === */
-    .projects-grid { display: grid; gap: 20px; }
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      transition: all 0.2s;
-    }
-    .project-card:hover {
-      border-color: var(--accent-dim);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    }
-    .project-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
-    .project-name { font-size: 18px; font-weight: 600; }
-    .project-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; color: var(--purple);
-      background: rgba(124,58,237,0.1);
-      border: 1px solid rgba(124,58,237,0.2);
-      padding: 3px 10px; border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
       white-space: nowrap;
     }
-    .project-desc { color: var(--text-dim); font-size: 15px; margin-bottom: 16px; }
-    .project-tech {
-      display: flex; flex-wrap: wrap; gap: 8px;
-    }
-    .tech-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px; color: var(--text-muted);
-      background: rgba(255,255,255,0.03);
-      padding: 3px 10px; border-radius: 4px;
+
+    .btn:hover {
+      transform: translateY(-1px);
     }
 
-    /* === EXPERIENCE === */
-    .timeline { position: relative; padding-left: 24px; }
-    .timeline::before {
-      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
-      width: 2px; background: var(--border);
-    }
-    .timeline-item { position: relative; margin-bottom: 40px; }
-    .timeline-item::before {
-      content: ''; position: absolute; left: -28px; top: 8px;
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--gradient);
-    }
-    .timeline-period {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px; color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .timeline-company {
-      font-size: 20px; font-weight: 600; margin-bottom: 4px;
-    }
-    .timeline-role {
-      font-size: 15px; color: var(--accent); margin-bottom: 12px;
-    }
-    .timeline-desc {
-      color: var(--text-dim); font-size: 15px;
-    }
-    .timeline-desc li { margin-bottom: 8px; }
-
-    /* === CONTACT === */
-    .contact-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-    }
-    .contact-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      text-align: center;
-      transition: all 0.2s;
-    }
-    .contact-card:hover {
-      border-color: var(--accent-dim);
-      transform: translateY(-2px);
-    }
-    .contact-icon { font-size: 24px; margin-bottom: 8px; }
-    .contact-label { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
-    .contact-value { font-size: 15px; font-weight: 500; }
-
-    /* === FOOTER === */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0; text-align: center;
-      color: var(--text-muted); font-size: 14px;
+    .btn--sm {
+      padding: 0.52rem 0.92rem;
+      font-size: 0.825rem;
     }
 
-    /* === RESPONSIVE === */
-    @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .nav-links { gap: 16px; }
-      .nav-links a { font-size: 13px; }
-      section { padding: 60px 0; }
+    .btn--primary {
+      background: var(--accent-pine);
+      color: var(--ink-on-dark);
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-pine-hover);
+      box-shadow: 0 8px 20px rgba(29, 68, 59, 0.22);
+    }
+
+    .btn--brass {
+      background: var(--accent-brass);
+      color: #ffffff;
+    }
+
+    .btn--brass:hover {
+      background: var(--accent-brass-hover);
+      box-shadow: 0 8px 20px rgba(185, 120, 52, 0.28);
+    }
+
+    .btn--secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-subtle);
+    }
+
+    .btn--ghost-dark {
+      background: rgba(245, 242, 235, 0.08);
+      color: var(--ink-on-dark);
+      border-color: var(--border-on-dark);
+    }
+
+    .btn--ghost-dark:hover {
+      background: rgba(245, 242, 235, 0.14);
+      border-color: rgba(245, 242, 235, 0.3);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 3.75rem);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-brass-hover);
+      margin-bottom: 0.9rem;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.8vw, 3.65rem);
+      max-width: 17ch;
+    }
+
+    .hero__lead {
+      margin-top: 1.15rem;
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    .hero__actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-note {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-note__label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-note__title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-note p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .hero-note__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-pine);
+    }
+
+    .hero-note__link:hover {
+      color: var(--accent-brass-hover);
+    }
+
+    /* Section Headers */
+    .section {
+      padding-block: clamp(3.25rem, 5.5vw, 5rem);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+    }
+
+    .section-head p {
+      margin: 0.45rem 0 0;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+      font-size: 0.95rem;
+    }
+
+    /* Demo Cards Grid */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .demo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease);
+    }
+
+    .demo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .demo-card__media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .demo-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 480ms var(--ease);
+    }
+
+    .demo-card:hover .demo-card__media img {
+      transform: scale(1.03);
+    }
+
+    .demo-card__tag {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.62rem;
+      border-radius: 6px;
+      background: rgba(20, 28, 26, 0.82);
+      color: var(--ink-on-dark);
+      backdrop-filter: blur(6px);
+    }
+
+    .demo-card__body {
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .demo-card__path {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent-brass-hover);
+      margin-bottom: 0.45rem;
+    }
+
+    .demo-card__title {
+      font-size: 1.32rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .demo-card__desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .demo-card__list {
+      list-style: none;
+      margin: 1.1rem 0 0;
+      padding: 1rem 0 0;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.825rem;
+      color: var(--ink-secondary);
+    }
+
+    .demo-card__list li::before {
+      content: "— ";
+      color: var(--accent-brass);
+      font-weight: 700;
+    }
+
+    .demo-card__actions {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .demo-card__actions .btn {
+      flex: 1;
+    }
+
+    /* Prospect Link Builder Workbench */
+    .builder-band {
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      box-shadow: var(--shadow-md);
+    }
+
+    .builder-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .builder-head .eyebrow {
+      color: #e2a765;
+      margin-bottom: 0.5rem;
+    }
+
+    .builder-head h2 {
+      color: var(--ink-on-dark);
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+    }
+
+    .builder-head p {
+      margin: 0.45rem 0 0;
+      color: var(--ink-on-dark-muted);
+      font-size: 0.92rem;
+      max-width: 58ch;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .preset-chip {
+      background: rgba(245, 242, 235, 0.06);
+      border: 1px solid var(--border-on-dark);
+      color: var(--ink-on-dark-muted);
+      border-radius: 999px;
+      padding: 0.36rem 0.78rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .preset-chip:hover {
+      background: rgba(245, 242, 235, 0.14);
+      color: var(--ink-on-dark);
+      border-color: rgba(245, 242, 235, 0.32);
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-on-dark-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .field input {
+      width: 100%;
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-on-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.85rem;
+      font-size: 0.9rem;
+      color: var(--ink-on-dark);
+      transition: border-color 160ms var(--ease);
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: #e2a765;
+    }
+
+    .builder-output {
+      margin-top: 1.35rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border-on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .builder-url-wrap {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .builder-url {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      color: #e2a765;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-on-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.9rem;
+      word-break: break-all;
+    }
+
+    .clean-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--ink-on-dark-muted);
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .clean-toggle input {
+      accent-color: var(--accent-brass);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .builder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* Flow Strip */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .flow-step {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+    }
+
+    .flow-step__num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--accent-brass-hover);
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-step h3 {
+      font-size: 1.18rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .flow-step p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-block: 2.25rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .site-footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-pine);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 90;
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      border: 1px solid var(--border-on-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero__grid {
+        grid-template-columns: 1fr;
+      }
+      .demos-grid {
+        grid-template-columns: 1fr;
+      }
+      .builder-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-nav {
+        display: none;
+      }
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+      .builder-actions {
+        width: 100%;
+      }
+      .builder-actions .btn {
+        flex: 1;
+      }
     }
   </style>
 </head>
 <body>
-
-<nav>
-  <div class="container">
-    <div class="nav-logo">KK</div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-tag">// AI Application Developer</div>
-      <h1>Systems veteran,<br>now <span>shipping AI.</span></h1>
-      <p>15+ years of technical depth — from defense-sector Linux administration to building AI-powered tools with local and cloud LLMs. I turn complex systems thinking into production software.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="https://github.com/kkrib412" class="btn btn-secondary" target="_blank">GitHub →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="container">
-    <div class="section-label">// About</div>
-    <div class="section-title">Building at the intersection of systems & AI</div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I spent 6 years at CACI International managing critical Linux infrastructure in security-compliant defense environments. Before that, I ran 100+ independent technical engagements — building software, consulting, and solving hard problems under pressure.</p>
-        <p>Now I'm focused on AI application development: deploying multi-model agent systems, integrating LLM APIs, and building tools that put AI to work in real-world workflows.</p>
-        <p>Based in Pittsburgh, PA. Open to remote roles across US time zones.</p>
-      </div>
-      <div class="about-stats">
-        <div class="stat-card">
-          <div class="stat-number">15+</div>
-          <div class="stat-label">Years Technical</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">100+</div>
-          <div class="stat-label">Client Engagements</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">6</div>
-          <div class="stat-label">Years Defense</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">∞</div>
-          <div class="stat-label">Curiosity</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="container">
-    <div class="section-label">// Skills</div>
-    <div class="section-title">What I work with</div>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h3>AI / LLM</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Ollama</span>
-          <span class="skill-tag">OpenRouter</span>
-          <span class="skill-tag">LM Studio</span>
-          <span class="skill-tag">Multi-model Agents</span>
-          <span class="skill-tag">RAG</span>
-          <span class="skill-tag">Prompt Engineering</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Languages</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">Bash</span>
-          <span class="skill-tag">Shell</span>
-          <span class="skill-tag">C++</span>
-          <span class="skill-tag">SQL</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Platform & Infra</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Linux (Ubuntu)</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">GitHub</span>
-          <span class="skill-tag">REST APIs</span>
-          <span class="skill-tag">Homelab</span>
-          <span class="skill-tag">Self-hosted LLMs</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Frontend</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">HTML5</span>
-          <span class="skill-tag">CSS3</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">Responsive Design</span>
-          <span class="skill-tag">Node.js</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Systems</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Linux Admin</span>
-          <span class="skill-tag">Security Compliance</span>
-          <span class="skill-tag">Incident Response</span>
-          <span class="skill-tag">Root-Cause Analysis</span>
-          <span class="skill-tag">Monitoring</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Soft Skills</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Client Management</span>
-          <span class="skill-tag">Rapid Prototyping</span>
-          <span class="skill-tag">Requirements Gathering</span>
-          <span class="skill-tag">Technical Writing</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="container">
-    <div class="section-label">// Projects</div>
-    <div class="section-title">What I've built</div>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">Local AI Agent Lab</div>
-          <span class="project-badge">AI Agents</span>
-        </div>
-        <div class="project-desc">
-          Multi-model AI agent environment deployed on self-hosted Linux infrastructure. Integrates Ollama for local inference, OpenRouter for cloud model routing, and custom agent personas with automated task workflows. Includes conversation memory, tool-use chains, and API-first architecture.
-        </div>
-        <div class="project-tech">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">Ollama</span>
-          <span class="tech-tag">OpenRouter</span>
-          <span class="tech-tag">Linux</span>
-          <span class="tech-tag">REST APIs</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">Options Flow Monitor</div>
-          <span class="project-badge">FinTech</span>
-        </div>
-        <div class="project-desc">
-          Automated trading intelligence system that fetches real-time market data, calculates Fibonacci retracement levels across 15 watchlist tickers, and delivers daily market digests with key support/resistance levels. Runs as a scheduled cron job with proximity-based alerts.
-        </div>
-        <div class="project-tech">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">Yahoo Finance API</span>
-          <span class="tech-tag">Cron</span>
-          <span class="tech-tag">Fibonacci Analysis</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">Career Ops Automation</div>
-          <span class="project-badge">Automation</span>
-        </div>
-        <div class="project-desc">
-          AI-driven job search pipeline that scans 800+ listings across major tech companies, evaluates roles against personalized criteria, generates tailored PDF resumes, and tracks application status — all orchestrated through autonomous agent workflows.
-        </div>
-        <div class="project-tech">
-          <span class="tech-tag">Node.js</span>
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">Chromium</span>
-          <span class="tech-tag">AI Agents</span>
-          <span class="tech-tag">PDF Generation</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">AI-Powered Web Application</div>
-          <span class="project-badge">Full Stack</span>
-        </div>
-        <div class="project-desc">
-          Client-facing web application integrating live LLM APIs for intelligent user interactions. Built from requirements through deployment with responsive UI, API integration layer, and iterative feature development under tight deadlines.
-        </div>
-        <div class="project-tech">
-          <span class="tech-tag">HTML/CSS/JS</span>
-          <span class="tech-tag">REST API</span>
-          <span class="tech-tag">LLM Integration</span>
-          <span class="tech-tag">Responsive Design</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="container">
-    <div class="section-label">// Experience</div>
-    <div class="section-title">Where I've been</div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-period">2022 — Present</div>
-        <div class="timeline-company">Independent / KGK Handyman</div>
-        <div class="timeline-role">Software Developer & Technical Consultant</div>
-        <ul class="timeline-desc">
-          <li>Designed and built client-facing web applications and AI-assisted tools across 100+ engagements</li>
-          <li>Integrated local and cloud-based LLMs into custom workflows for practical AI application development</li>
-          <li>Managed full project lifecycles from requirements through testing and deployment</li>
-        </ul>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-period">2016 — 2022</div>
-        <div class="timeline-company">CACI International</div>
-        <div class="timeline-role">Linux / Systems Administrator</div>
-        <ul class="timeline-desc">
-          <li>Administered critical Linux infrastructure in security-compliant defense environments</li>
-          <li>Automated routine tasks with Bash/shell scripting, improving reliability and consistency</li>
-          <li>Diagnosed complex system failures using structured root-cause analysis with detailed documentation</li>
-          <li>Enforced security and compliance standards across all system operations</li>
-        </ul>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-period">Ongoing</div>
-        <div class="timeline-company">Independent</div>
-        <div class="timeline-role">Automotive Diagnostic Technician</div>
-        <ul class="timeline-desc">
-          <li>Advanced diagnostic tooling and systematic fault-isolation across complex multi-system environments</li>
-          <li>Skills translate directly to software debugging and root-cause analysis</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-label">// Contact</div>
-    <div class="section-title">Let's connect</div>
-    <div class="contact-grid">
-      <a href="mailto:kennykriberney@gmail.com" class="contact-card">
-        <div class="contact-icon">✉️</div>
-        <div class="contact-label">Email</div>
-        <div class="contact-value">kennykriberney@gmail.com</div>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">KL</span>
+        <span class="brand-copy">
+          <span class="brand-name">Krib Labz</span>
+          <span class="brand-sub">Live Demos &amp; Sandboxes</span>
+        </span>
       </a>
-      <a href="https://linkedin.com/in/kennykriberney" target="_blank" class="contact-card">
-        <div class="contact-icon">💼</div>
-        <div class="contact-label">LinkedIn</div>
-        <div class="contact-value">kennykriberney</div>
-      </a>
-      <a href="https://github.com/kkrib412" target="_blank" class="contact-card">
-        <div class="contact-icon">🐙</div>
-        <div class="contact-label">GitHub</div>
-        <div class="contact-value">kkrib412</div>
-      </a>
-      <a href="tel:+14124994132" class="contact-card">
-        <div class="contact-icon">📱</div>
-        <div class="contact-label">Phone</div>
-        <div class="contact-value">(412) 499-4132</div>
-      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#demos">Live Demos</a>
+        <a href="#link-builder">Prospect Link Builder</a>
+        <a href="#connected-flow">Connected Workflow</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://krib-labz.vercel.app/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+          Main Portfolio &#8599;
+        </a>
+      </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<footer>
-  <div class="container">
-    <p>Kenny Kriberney · Pittsburgh, PA · Built with purpose.</p>
-  </div>
-</footer>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow">Krib Labz &middot; Client Demo Hub</span>
+          <h1>Interactive contractor sites &amp; operations automations.</h1>
+          <p class="hero__lead">
+            Browser-runnable demos built by Kenny Kriberney for remodeling and specialty trade contractors. Personalize a trade showcase on the fly, submit a pre-qualified homeowner quote, and watch it flow straight into the ContractorOS automation simulator.
+          </p>
+          <div class="hero__actions">
+            <a href="#demos" class="btn btn--primary">Explore Live Demos</a>
+            <a href="#link-builder" class="btn btn--secondary">Build Prospect Link</a>
+            <a href="https://krib-labz.vercel.app/" target="_blank" rel="noopener" class="btn btn--secondary">
+              Visit krib-labz.vercel.app &#8599;
+            </a>
+          </div>
+        </div>
 
+        <aside class="hero-note" aria-label="Portfolio notice">
+          <div class="hero-note__label">Looking for the main portfolio?</div>
+          <div class="hero-note__title">Krib Labz has moved to its new home.</div>
+          <p>
+            This GitHub Pages domain now hosts live interactive previews and sandboxes, while the full Krib Labz portfolio and case studies live on Vercel.
+          </p>
+          <a href="https://krib-labz.vercel.app/" target="_blank" rel="noopener" class="hero-note__link">
+            Open krib-labz.vercel.app &rarr;
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="demos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Interactive Properties</span>
+            <h2>Live Sandboxes Ready to Test</h2>
+            <p>Every page runs 100% client-side with zero sign-up required—ready for live prospect calls or asynchronous cold outreach.</p>
+          </div>
+        </div>
+
+        <div class="demos-grid">
+          <article class="demo-card">
+            <div class="demo-card__media">
+              <img src="./remodel-preview/images/kitchen-remodel.jpg" alt="Custom white oak kitchen remodel preview">
+              <span class="demo-card__tag">Trade Showcase</span>
+            </div>
+            <div class="demo-card__body">
+              <div class="demo-card__path">/remodel-preview/</div>
+              <h3 class="demo-card__title">General Remodeling Showcase</h3>
+              <p class="demo-card__desc">
+                Design-build contractor site with a 60-second ballpark quote calculator, portfolio lightbox, URL-based prospect auto-rebranding, and one-click handoff into ContractorOS.
+              </p>
+              <ul class="demo-card__list">
+                <li>Live rebranding via URL params + clean prospect mode</li>
+                <li>Instant kitchen, bath, deck &amp; interior pricing calculator</li>
+                <li>Sends pre-qualified leads straight into ContractorOS</li>
+              </ul>
+              <div class="demo-card__actions">
+                <a href="./remodel-preview/index.html" class="btn btn--primary btn--sm">Open Showcase &rarr;</a>
+                <a href="./remodel-preview/index.html?clean=1" class="btn btn--secondary btn--sm">Clean View</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-card__media">
+              <img src="./demo/hero.png" alt="ContractorOS automation operations simulator preview">
+              <span class="demo-card__tag">Interactive Sandbox</span>
+            </div>
+            <div class="demo-card__body">
+              <div class="demo-card__path">/demo/</div>
+              <h3 class="demo-card__title">ContractorOS Simulator</h3>
+              <p class="demo-card__desc">
+                End-to-end operations sandbox simulating Airtable lead capture, Twilio SMS dispatch, itemized PDF estimates, PandaDoc e-sign callbacks, and QuickBooks invoice dunning.
+              </p>
+              <ul class="demo-card__list">
+                <li>Real downloadable Estimate &amp; Invoice PDFs</li>
+                <li>Live n8n workflow execution log console</li>
+                <li>Accepts live pre-qualified leads from Remodel Preview</li>
+              </ul>
+              <div class="demo-card__actions">
+                <a href="./demo/index.html" class="btn btn--primary btn--sm">Launch Simulator &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-card__media">
+              <img src="./sales/hero.png" alt="ContractorOS product overview and packages page preview">
+              <span class="demo-card__tag">Product Page</span>
+            </div>
+            <div class="demo-card__body">
+              <div class="demo-card__path">/sales/</div>
+              <h3 class="demo-card__title">ContractorOS Product Overview</h3>
+              <p class="demo-card__desc">
+                Sales and packaging page for trade contractors detailing the five-template automation stack, operational pain points, deployment timelines, and service tiers.
+              </p>
+              <ul class="demo-card__list">
+                <li>5-step visual workflow blueprint</li>
+                <li>Audit, Starter Build &amp; Managed Operations tiers</li>
+                <li>Direct email discovery booking &amp; FAQ</li>
+              </ul>
+              <div class="demo-card__actions">
+                <a href="./sales/index.html" class="btn btn--primary btn--sm">View Sales Page &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="link-builder" class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="builder-band">
+          <div class="builder-head">
+            <div>
+              <span class="eyebrow">Outreach Utility</span>
+              <h2>Quick Prospect Link Builder</h2>
+              <p>
+                Generate a white-labeled Remodeling Showcase link tailored to any contractor prospect. With Clean Mode enabled, the personalizer bar stays hidden so it looks built just for them.
+              </p>
+            </div>
+            <div class="preset-row" aria-label="Sample contractor presets">
+              <button type="button" class="preset-chip" data-preset="pgh">Steel City Remodeling</button>
+              <button type="button" class="preset-chip" data-preset="oak">Oak &amp; Hearth Builders</button>
+              <button type="button" class="preset-chip" data-preset="alder">Reset Default</button>
+            </div>
+          </div>
+
+          <div class="builder-grid">
+            <div class="field">
+              <label for="lb-name">Contractor Name</label>
+              <input id="lb-name" type="text" value="Alder &amp; Stone Remodeling" placeholder="e.g. Steel City Remodeling" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="lb-city">City &amp; State</label>
+              <input id="lb-city" type="text" value="Portland, OR" placeholder="e.g. Pittsburgh, PA" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="lb-phone">Phone Number</label>
+              <input id="lb-phone" type="text" value="(503) 555-0194" placeholder="e.g. (412) 555-0182" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="lb-rating">Google Rating</label>
+              <input id="lb-rating" type="text" value="4.9" placeholder="4.9" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="builder-output">
+            <div class="builder-url-wrap">
+              <div id="lb-url-preview" class="builder-url" aria-live="polite"></div>
+              <label class="clean-toggle" for="lb-clean">
+                <input id="lb-clean" type="checkbox" checked>
+                <span>Hide Personalizer bar for prospect outreach (<code>clean=1</code>)</span>
+              </label>
+            </div>
+            <div class="builder-actions">
+              <button type="button" id="lb-copy-btn" class="btn btn--brass btn--sm">Copy Prospect Link</button>
+              <a id="lb-open-btn" href="./remodel-preview/index.html?clean=1" target="_blank" rel="noopener" class="btn btn--ghost-dark btn--sm">
+                Open Preview &#8599;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="connected-flow" class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">End-to-End Demo Flow</span>
+            <h2>How the Demos Connect Together</h2>
+            <p>Walk a contractor through the complete customer journey in under two minutes without switching accounts.</p>
+          </div>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-step">
+            <div class="flow-step__num">01 &middot; CAPTURE</div>
+            <h3>Personalized Contractor Site</h3>
+            <p>Open <strong>Remodel Preview</strong> branded to the contractor, configure a kitchen, bath, or deck ballpark quote, and submit a homeowner walkthrough request.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step__num">02 &middot; HANDOFF</div>
+            <h3>One-Click ContractorOS Sync</h3>
+            <p>Click <strong>Send to ContractorOS Simulator</strong> on the generated lead brief to pass the contractor branding, homeowner details, and line items straight into the operations sandbox.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step__num">03 &middot; CLOSE &amp; COLLECT</div>
+            <h3>PDF Estimate to Paid Invoice</h3>
+            <p>Download the branded Estimate PDF, simulate e-signature approval, convert it to an Invoice with Stripe &amp; QuickBooks reconciliation, and test automated dunning reminders.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>Krib Labz &middot; Built by Kenny Kriberney &middot; Pittsburgh, PA</div>
+      <div class="footer-links">
+        <a href="https://krib-labz.vercel.app/" target="_blank" rel="noopener">Main Portfolio</a>
+        <a href="https://github.com/kkrib412" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/kennykriberney" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:kennykriberney@gmail.com">kennykriberney@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PRESETS = {
+        pgh: {
+          name: "Steel City Remodeling",
+          city: "Pittsburgh, PA",
+          phone: "(412) 555-0182",
+          rating: "4.9"
+        },
+        oak: {
+          name: "Oak & Hearth Builders",
+          city: "Columbus, OH",
+          phone: "(614) 555-0147",
+          rating: "5.0"
+        },
+        alder: {
+          name: "Alder & Stone Remodeling",
+          city: "Portland, OR",
+          phone: "(503) 555-0194",
+          rating: "4.9"
+        }
+      };
+
+      var nameEl = document.getElementById("lb-name");
+      var cityEl = document.getElementById("lb-city");
+      var phoneEl = document.getElementById("lb-phone");
+      var ratingEl = document.getElementById("lb-rating");
+      var cleanEl = document.getElementById("lb-clean");
+      var previewEl = document.getElementById("lb-url-preview");
+      var openBtn = document.getElementById("lb-open-btn");
+      var copyBtn = document.getElementById("lb-copy-btn");
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 2400);
+      }
+
+      function buildQuery() {
+        var params = new URLSearchParams();
+        params.set("name", nameEl.value.trim() || PRESETS.alder.name);
+        params.set("city", cityEl.value.trim() || PRESETS.alder.city);
+        params.set("phone", phoneEl.value.trim() || PRESETS.alder.phone);
+        params.set("rating", ratingEl.value.trim() || PRESETS.alder.rating);
+        if (cleanEl.checked) {
+          params.set("clean", "1");
+        }
+        return params.toString();
+      }
+
+      function getShareBase() {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          var dir = window.location.pathname.replace(/\/[^\/]*$/, "/");
+          return window.location.origin + dir + "remodel-preview/index.html";
+        }
+        return "https://kkrib412.github.io/remodel-preview/index.html";
+      }
+
+      function updateBuilder() {
+        var qs = buildQuery();
+        var fullUrl = getShareBase() + "?" + qs;
+        previewEl.textContent = fullUrl;
+        openBtn.setAttribute("href", "./remodel-preview/index.html?" + qs);
+      }
+
+      [nameEl, cityEl, phoneEl, ratingEl].forEach(function (input) {
+        input.addEventListener("input", updateBuilder);
+      });
+      cleanEl.addEventListener("change", updateBuilder);
+
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var p = PRESETS[btn.getAttribute("data-preset")];
+          if (!p) return;
+          nameEl.value = p.name;
+          cityEl.value = p.city;
+          phoneEl.value = p.phone;
+          ratingEl.value = p.rating;
+          updateBuilder();
+          showToast("Loaded " + p.name + " preset");
+        });
+      });
+
+      copyBtn.addEventListener("click", function () {
+        var url = previewEl.textContent;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(
+            function () { showToast("Prospect link copied to clipboard!"); },
+            function () { fallbackCopy(url); }
+          );
+        } else {
+          fallbackCopy(url);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showToast("Prospect link copied to clipboard!");
+        } catch (err) {
+          showToast("Select and copy the URL manually");
+        }
+        document.body.removeChild(area);
+      }
+
+      updateBuilder();
+    })();
+  </script>
 </body>
 </html>

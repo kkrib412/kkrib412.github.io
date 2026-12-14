@@ -283,6 +283,7 @@
     dossierNotes: document.getElementById("dossier-notes"),
     copyDossierBtn: document.getElementById("copy-dossier-btn"),
     editEstimateBtn: document.getElementById("edit-estimate-btn"),
+    sendToContractorOsBtn: document.getElementById("send-to-contractoros-btn"),
 
     lightbox: document.getElementById("portfolio-lightbox"),
     lightboxClose: document.getElementById("lightbox-close"),
@@ -799,6 +800,46 @@
       if (!state.lastLead) return;
       copyToClipboard(buildPlainTextDossier(), "Lead summary copied to clipboard!");
     });
+
+    if (dom.sendToContractorOsBtn) {
+      dom.sendToContractorOsBtn.addEventListener("click", function () {
+        if (!state.lastLead) return;
+        const cfg = PROJECTS[state.project];
+        const tierCfg = TIERS[state.tier];
+        const chosenAddons = getSelectedAddonObjects();
+        const params = new URLSearchParams();
+        params.set("source", "remodel-preview");
+        params.set("company", state.brand.name);
+        params.set("city", state.brand.city);
+        params.set("cphone", state.brand.phone);
+        params.set("name", state.lastLead.name);
+        params.set("phone", state.lastLead.phone);
+        if (state.lastLead.email) params.set("email", state.lastLead.email);
+        params.set("address", state.lastLead.zip + ", " + state.brand.city);
+        params.set("project", cfg.label);
+        params.set("size", String(state.size));
+        params.set("tier", tierCfg.label);
+        params.set("timeline", state.timeline);
+        params.set("intent", state.intent);
+        params.set("duration", state.lastEstimate.duration);
+        params.set("low", String(Math.round(state.lastEstimate.low / 100) * 100));
+        params.set("high", String(Math.round(state.lastEstimate.high / 100) * 100));
+        if (chosenAddons.length > 0) {
+          params.set(
+            "addons",
+            JSON.stringify(
+              chosenAddons.map(function (a) {
+                return { label: a.label, price: Math.round(((a.low + a.high) / 2) / 100) * 100 };
+              })
+            )
+          );
+        }
+        if (state.lastLead.notes) {
+          params.set("notes", state.lastLead.notes);
+        }
+        window.location.href = "../demo/index.html?" + params.toString();
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------
